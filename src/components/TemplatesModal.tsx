@@ -2,7 +2,8 @@ import React, { useRef, useState } from 'react';
 import { TestProtocol } from '../types';
 import { TEMPLATES, DEFAULT_PROTOCOL } from '../data/sampleProtocol';
 import { downloadProjectPassportDocx } from '../utils/passportDocxGenerator';
-import { FileSpreadsheet, Download, Upload, Check, RotateCcw, Sparkles, FileText } from 'lucide-react';
+import { downloadUserGuideDocx } from '../utils/userGuideDocxGenerator';
+import { FileSpreadsheet, Download, Upload, Check, RotateCcw, Sparkles, FileText, BookOpen } from 'lucide-react';
 
 interface TemplatesModalProps {
   isOpen: boolean;
@@ -23,6 +24,7 @@ export const TemplatesModal: React.FC<TemplatesModalProps> = ({
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isDownloadingPassport, setIsDownloadingPassport] = useState(false);
+  const [isDownloadingGuide, setIsDownloadingGuide] = useState(false);
 
   if (!isOpen) return null;
 
@@ -35,6 +37,18 @@ export const TemplatesModal: React.FC<TemplatesModalProps> = ({
       alert('Не удалось сформировать паспорт проекта в Word.');
     } finally {
       setIsDownloadingPassport(false);
+    }
+  };
+
+  const handleDownloadGuide = async () => {
+    try {
+      setIsDownloadingGuide(true);
+      await downloadUserGuideDocx();
+    } catch (err) {
+      console.error('Failed to export user guide docx:', err);
+      alert('Не удалось сформировать инструкцию пользователя в Word.');
+    } finally {
+      setIsDownloadingGuide(false);
     }
   };
 
@@ -185,6 +199,16 @@ export const TemplatesModal: React.FC<TemplatesModalProps> = ({
               >
                 <FileText className="w-4 h-4 text-blue-600" />
                 {isDownloadingPassport ? 'Формирование...' : 'Паспорт проекта (.docx)'}
+              </button>
+
+              <button
+                onClick={handleDownloadGuide}
+                disabled={isDownloadingGuide}
+                className="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-lg text-xs font-semibold flex items-center gap-2 transition-colors disabled:opacity-50"
+                title="Скачать пошаговую инструкцию пользователя в формате Microsoft Word (.docx)"
+              >
+                <BookOpen className="w-4 h-4 text-indigo-600" />
+                {isDownloadingGuide ? 'Формирование...' : 'Инструкция пользователя (.docx)'}
               </button>
 
               <button
