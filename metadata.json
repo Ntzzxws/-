@@ -1,0 +1,7 @@
+{
+  "name": "Генератор протоколов испытаний (Word DOCX)",
+  "description": "Создание, редактирование и экспорт в Word (.docx) официальных протоколов испытаний испытательной лаборатории по ГОСТ/ИСО",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
